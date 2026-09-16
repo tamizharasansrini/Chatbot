@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page_title }} | NewsSense</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --text: #111827;
+            --muted: #64748b;
+            --border: #e5e7eb;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --dark: #0f172a;
+            --soft-blue: #eff6ff;
+            --soft-green: #ecfdf5;
+        }
+
+        body {
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            background: var(--dark);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 25px rgba(0,0,0,.15);
+        }
+
+        .header-inner {
+            max-width: 1250px;
+            height: 74px;
+            margin: auto;
+            padding: 0 24px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-box {
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: white;
+            border-radius: 13px;
+            font-size: 23px;
+        }
+
+        .logo-title {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -.5px;
+        }
+
+        .logo-title span {
+            color: #60a5fa;
+        }
+
+        .logo-subtitle {
+            color: #94a3b8;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+        }
+
+        .live {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            font-size: 12px;
+            font-weight: 700;
+            color: #cbd5e1;
+        }
+
+        .live-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 5px rgba(34,197,94,.12);
+        }
+
+        /* ================= CONTAINER ================= */
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 30px 24px 60px;
+        }
+
+        /* ================= SEARCH ================= */
+
+        .search-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+
+            box-shadow: 0 8px 30px rgba(15,23,42,.05);
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            height: 50px;
+
+            border: 1px solid #dbe2ea;
+            border-radius: 12px;
+
+            background: #f8fafc;
+            padding: 0 17px;
+
+            font-size: 14px;
+            outline: none;
+
+            transition: .2s;
+        }
+
+        .search-input:focus {
+            background: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37,99,235,.08);
+        }
+
+        .search-btn {
+            height: 50px;
+            padding: 0 24px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: var(--primary);
+            color: white;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        /* ================= FILTERS ================= */
+
+        .filter-block {
+            margin-top: 18px;
+        }
+
+        .filter-label {
+            margin-bottom: 9px;
+
+            font-size: 11px;
+            font-weight: 800;
+            color: #475569;
+
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter {
+            padding: 8px 14px;
+
+            background: #f1f5f9;
+            border: 1px solid transparent;
+
+            border-radius: 9px;
+
+            color: #334155;
+
+            font-size: 12px;
+            font-weight: 650;
+
+            transition: .2s;
+        }
+
+        .filter:hover {
+            background: #e8eef7;
+            color: var(--primary);
+        }
+
+        .filter.active {
+            background: var(--primary);
+            color: white;
+
+            box-shadow: 0 5px 15px rgba(37,99,235,.2);
+        }
+
+        /* ================= TRENDING ================= */
+
+        .trending {
+            margin: 22px 0;
+
+            min-height: 48px;
+
+            padding: 0 17px;
+
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            background: #0f172a;
+            border-radius: 13px;
+
+            overflow: hidden;
+        }
+
+        .trending-label {
+            flex-shrink: 0;
+
+            color: #fbbf24;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+        .trending-text {
+            color: #cbd5e1;
+
+            font-size: 12px;
+
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ================= PAGE TITLE ================= */
+
+        .page-heading {
+            margin: 30px 0 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+        }
+
+        .page-heading h2 {
+            font-size: 30px;
+            font-weight: 850;
+            letter-spacing: -1px;
+            color: #0f172a;
+        }
+
+        .page-heading p {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .count {
+            padding: 8px 13px;
+
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+
+            color: #475569;
+
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        /* ================= NEWS GRID ================= */
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        /* ================= NEWS CARD ================= */
+
+        .news-card {
+            display: flex;
+
+            min-height: 245px;
+
+            overflow: hidden;
+
+            background: white;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 17px;
+
+            box-shadow: 0 7px 25px rgba(15,23,42,.05);
+
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease,
+                border-color .25s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+
+            border-color: #bfdbfe;
+
+            box-shadow: 0 18px 40px rgba(15,23,42,.11);
+        }
+
+        /* ================= IMAGE ================= */
+
+        .image-wrapper {
+            width: 40%;
+            min-width: 40%;
+
+            min-height: 245px;
+
+            overflow: hidden;
+
+            background: #e9eef5;
+        }
+
+        .news-image {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: transform .4s ease;
+        }
+
+        .news-card:hover .news-image {
+            transform: scale(1.05);
+        }
+
+        /* IMAGE FALLBACK */
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            min-height: 245px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2f7,
+                    #e2e8f0
+                );
+
+            color: #64748b;
+
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .placeholder-icon {
+            width: 52px;
+            height: 52px;
+
+            margin-bottom: 9px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: white;
+            border-radius: 14px;
+
+            font-size: 23px;
+
+            box-shadow: 0 8px 20px rgba(15,23,42,.08);
+        }
+
+        /* ================= CONTENT ================= */
+
+        .news-content {
+            flex: 1;
+            min-width: 0;
+
+            padding: 20px;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+
+            margin-bottom: 9px;
+        }
+
+        .badge {
+            padding: 4px 8px;
+
+            border-radius: 6px;
+
+            background: var(--soft-blue);
+            color: var(--primary);
+
+            font-size: 9px;
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+        .badge.region {
+            background: var(--soft-green);
+            color: #059669;
+        }
+
+        .news-title {
+            display: -webkit-box;
+
+            overflow: hidden;
+
+            margin-bottom: 9px;
+
+            color: #0f172a;
+
+            font-size: 18px;
+            font-weight: 800;
+
+            line-height: 1.35;
+
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+
+            transition: color .2s;
+        }
+
+        .news-title:hover {
+            color: var(--primary);
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+
+            margin-bottom: 10px;
+
+            color: #64748b;
+
+            font-size: 10px;
+        }
+
+        .description {
+            display: -webkit-box;
+
+            overflow: hidden;
+
+            margin-bottom: 13px;
+
+            color: #64748b;
+
+            font-size: 12px;
+            line-height: 1.6;
+
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+
+            color: var(--primary);
+
+            font-size: 11px;
+            font-weight: 800;
+
+            transition: .2s;
+        }
+
+        .read-more:hover {
+            gap: 9px;
+            color: var(--primary-dark);
+        }
+
+        /* ================= EMPTY ================= */
+
+        .empty {
+            padding: 70px 20px;
+
+            text-align: center;
+
+            background: white;
+
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .empty-icon {
+            width: 62px;
+            height: 62px;
+
+            margin: 0 auto 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--soft-blue);
+            border-radius: 16px;
+
+            font-size: 27px;
+        }
+
+        .empty h3 {
+            margin-bottom: 5px;
+            font-size: 19px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            margin-top: 55px;
+            padding-top: 25px;
+
+            border-top: 1px solid var(--border);
+
+            text-align: center;
+
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        footer strong {
+            color: #475569;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .header-inner {
+                height: 68px;
+                padding: 0 15px;
+            }
+
+            .logo-box {
+                width: 40px;
+                height: 40px;
+            }
+
+            .logo-title {
+                font-size: 18px;
+            }
+
+            .logo-subtitle {
+                display: none;
+            }
+
+            .container {
+                padding: 18px 13px 45px;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-btn {
+                width: 100%;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .page-heading h2 {
+                font-size: 25px;
+            }
+
+            .news-card {
+                flex-direction: column;
+            }
+
+            .image-wrapper {
+                width: 100%;
+                min-width: 100%;
+                height: 210px;
+                min-height: 210px;
+            }
+
+            .image-placeholder {
+                min-height: 210px;
+            }
+
+            .news-content {
+                padding: 17px;
+            }
+
+            .news-title {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header class="header">
+
+    <div class="header-inner">
+
+        <a href="/" class="logo">
+
+            <div class="logo-box">
+                📰
+            </div>
+
+            <div>
+                <div class="logo-title">
+                    News<span>Sense</span>
+                </div>
+
+                <div class="logo-subtitle">
+                    Live RSS News
+                </div>
+            </div>
+
+        </a>
+
+
+        <div class="live">
+            <span class="live-dot"></span>
+            RSS LIVE
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="container">
+
+
+    <!-- SEARCH -->
+
+    <section class="search-card">
+
+        <form
+            action="/"
+            method="GET"
+            class="search-form"
+        >
+
+            <input
+                type="text"
+                name="q"
+                value="{{ search_query }}"
+                class="search-input"
+                placeholder="Search news, topics or sources..."
+                autocomplete="off"
+            >
+
+
+            {% if selected_region %}
+
+                <input
+                    type="hidden"
+                    name="region"
+                    value="{{ selected_region }}"
+                >
+
+            {% endif %}
+
+
+            {% if selected_category %}
+
+                <input
+                    type="hidden"
+                    name="category"
+                    value="{{ selected_category }}"
+                >
+
+            {% endif %}
+
+
+            <button
+                type="submit"
+                class="search-btn"
+            >
+                🔍 Search
+            </button>
+
+        </form>
+
+
+
+        <!-- REGIONS -->
+
+        <div class="filter-block">
+
+            <div class="filter-label">
+                🌍 Regions
+            </div>
+
+            <div class="filters">
+
+                <a
+                    href="/"
+                    class="filter {% if not selected_region %}active{% endif %}"
+                >
+                    All Regions
+                </a>
+
+
+                {% for region in regions %}
+
+                    <a
+                        href="/?region={{ region.slug }}"
+                        class="filter
+                        {% if selected_region == region.slug %}
+                            active
+                        {% endif %}"
+                    >
+                        {{ region.name }}
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- CATEGORIES -->
+
+        <div class="filter-block">
+
+            <div class="filter-label">
+                📂 Categories
+            </div>
+
+            <div class="filters">
+
+                <a
+                    href="/"
+                    class="filter {% if not selected_category %}active{% endif %}"
+                >
+                    All Categories
+                </a>
+
+
+                {% for category in categories %}
+
+                    <a
+                        href="/?category={{ category.slug }}"
+                        class="filter
+                        {% if selected_category == category.slug %}
+                            active
+                        {% endif %}"
+                    >
+                        {{ category.name }}
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- TRENDING -->
+
+    {% if news %}
+
+        <div class="trending">
+
+            <div class="trending-label">
+                🔥 Trending
+            </div>
+
+            <div class="trending-text">
+                {{ news[0].title }}
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-heading">
+
+        <div>
+
+            <h2>
+
+                {% if search_query %}
+
+                    🔎 Search Results
+
+                {% elif selected_region %}
+
+                    {{ page_title }}
+
+                {% elif selected_category %}
+
+                    {{ page_title }}
+
+                {% else %}
+
+                    📰 Latest News
+
+                {% endif %}
+
+            </h2>
+
+
+            <p>
+
+                {% if search_query %}
+
+                    Latest news matching
+                    <strong>"{{ search_query }}"</strong>
+
+                {% else %}
+
+                    Fresh stories collected from RSS feeds
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+        <div class="count">
+            {{ news|length }} Articles
+        </div>
+
+    </div>
+
+
+
+    <!-- NEWS -->
+
+    {% if news %}
+
+        <div class="news-grid">
+
+
+            {% for item in news %}
+
+                <article class="news-card">
+
+
+                    <!-- IMAGE -->
+
+                    <div class="image-wrapper">
+
+
+                        {% if item.image_url %}
+
+                            <img
+                                src="{{ item.image_url }}"
+                                alt="{{ item.title }}"
+                                class="news-image"
+                                loading="lazy"
+
+                                onerror="
+                                    this.style.display='none';
+                                    this.nextElementSibling.style.display='flex';
+                                "
+                            >
+
+
+                            <div
+                                class="image-placeholder"
+                                style="display:none;"
+                            >
+
+                                <div class="placeholder-icon">
+                                    📰
+                                </div>
+
+                                <span>
+                                    News Image
+                                </span>
+
+                            </div>
+
+
+                        {% else %}
+
+                            <div class="image-placeholder">
+
+                                <div class="placeholder-icon">
+                                    📰
+                                </div>
+
+                                <span>
+                                    News Image
+                                </span>
+
+                            </div>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+
+                    <!-- CONTENT -->
+
+                    <div class="news-content">
+
+
+                        <!-- BADGES -->
+
+                        <div class="badges">
+
+                            {% if item.category_name %}
+
+                                <span class="badge">
+                                    {{ item.category_name }}
+                                </span>
+
+                            {% endif %}
+
+
+                            {% if item.region_name %}
+
+                                <span class="badge region">
+                                    {{ item.region_name }}
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+
+                        <!-- TITLE -->
+
+                        <a
+                            href="{{ url_for(
+                                'news_detail',
+                                news_id=item.id
+                            ) }}"
+                        >
+
+                            <h3 class="news-title">
+                                {{ item.title }}
+                            </h3>
+
+                        </a>
+
+
+
+                        <!-- META -->
+
+                        <div class="meta">
+
+
+                            {% if item.source_name %}
+
+                                <span>
+                                    📰 {{ item.source_name }}
+                                </span>
+
+                            {% endif %}
+
+
+                            {% if item.published_at %}
+
+                                <span>
+                                    🕒 {{ item.published_at }}
+                                </span>
+
+                            {% elif item.fetched_at %}
+
+                                <span>
+                                    🕒 {{ item.fetched_at }}
+                                </span>
+
+                            {% endif %}
+
+
+                        </div>
+
+
+
+                        <!-- DESCRIPTION -->
+
+                        {% if item.short_description %}
+
+                            <p class="description">
+                                {{ item.short_description }}
+                            </p>
+
+                        {% elif item.content %}
+
+                            <p class="description">
+                                {{ item.content }}
+                            </p>
+
+                        {% else %}
+
+                            <p class="description">
+                                Read the complete article
+                                from the original source.
+                            </p>
+
+                        {% endif %}
+
+
+
+                        <!-- READ -->
+
+                        <a
+                            href="{{ url_for(
+                                'news_detail',
+                                news_id=item.id
+                            ) }}"
+                            class="read-more"
+                        >
+                            Read Full Story →
+                        </a>
+
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- EMPTY -->
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                🔎
+            </div>
+
+            <h3>
+                No News Found
+            </h3>
+
+            <p>
+                Try another keyword, region or category.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            <strong>NewsSense</strong>
+            &nbsp;•&nbsp;
+            RSS-Based News Aggregation Platform
+        </p>
+
+        <p style="margin-top:5px;">
+            News collected from configured RSS sources.
+        </p>
+
+    </footer>
+
+
+</main>
+
+
+</body>
+</html>
